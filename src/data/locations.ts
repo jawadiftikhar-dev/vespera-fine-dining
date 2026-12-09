@@ -1,0 +1,85 @@
+import type { BranchLocation } from '../types'
+
+export const locations: BranchLocation[] = [
+  {
+    slug: 'copenhagen',
+    name: 'Vespera Copenhagen',
+    city: 'Copenhagen',
+    country: 'Denmark',
+    address: 'Havnegade 41',
+    postal: '1058 København K',
+    phone: '+45 33 12 41 00',
+    email: 'copenhagen@vespera.dk',
+    description: 'The original room. Fourteen tables, an open fire, and a view of the harbour.',
+    longDescription:
+      'Vespera began in this room in 2016: a former grain warehouse on Havnegade, with stone walls, tall windows and a single open fire. We kept the bones and changed almost everything else. There are fourteen tables, a bar of six seats, and a cellar beneath the dining room that holds just over four thousand bottles. It is the smallest of our three rooms, and the one we still call home.',
+    image: 'dining-grand',
+    seats: 34,
+    opened: 'November 2016',
+    hours: [
+      { day: 'Tuesday – Thursday', time: '17:30 – 23:00' },
+      { day: 'Friday – Saturday', time: '12:00 – 14:00 · 17:30 – 23:30' },
+      { day: 'Sunday – Monday', time: 'Closed' },
+    ],
+    features: ['Two Michelin stars', 'Michelin Green Star', 'Open fire kitchen', 'Cellar dining', 'Bar seats'],
+    transport: ['5 minutes from Kongens Nytorv metro', 'Nyhavn harbour bus, stop Havnegade', 'Valet parking on request'],
+    map: { x: 34, y: 74, lat: 55.6777, lng: 12.5976 },
+    imageLead: 'dining-sunlit',
+  },
+  {
+    slug: 'aarhus',
+    name: 'Vespera Aarhus',
+    city: 'Aarhus',
+    country: 'Denmark',
+    address: 'Åboulevarden 19',
+    postal: '8000 Aarhus C',
+    phone: '+45 86 18 22 40',
+    email: 'aarhus@vespera.dk',
+    description: 'A lighter room on the river, with a long marble bar and a garden courtyard.',
+    longDescription:
+      'Our Aarhus room opened in 2022 on the river, in a building that once housed a printing works. It is brighter than Copenhagen — a long marble bar, pale oak, and windows that open onto the water in summer. The kitchen is led by Maja Skov and cooks over a single charcoal hearth. There is a courtyard garden for aperitifs, and four rooms upstairs for private dining.',
+    image: 'dining-aarhus',
+    seats: 46,
+    opened: 'May 2022',
+    hours: [
+      { day: 'Tuesday – Thursday', time: '17:30 – 22:30' },
+      { day: 'Friday – Saturday', time: '12:00 – 15:00 · 17:00 – 23:00' },
+      { day: 'Sunday – Monday', time: 'Closed' },
+    ],
+    features: ['One Michelin star', 'River terrace', 'Charcoal hearth', 'Private courtyard', 'Bar seats'],
+    transport: ['7 minutes from Aarhus Central Station', 'Letbanen, stop Åboulevarden', 'Public parking at Bruuns Galleri'],
+    map: { x: 28, y: 56, lat: 56.1567, lng: 10.2102 },
+    imageLead: 'table-setting',
+  },
+  {
+    slug: 'stockholm',
+    name: 'Vespera Stockholm',
+    city: 'Stockholm',
+    country: 'Sweden',
+    address: 'Hornsgatan 28',
+    postal: '118 20 Stockholm',
+    phone: '+46 8 410 21 900',
+    email: 'stockholm@vespera.dk',
+    description: 'A low-lit salon on Södermalm, with a mirrored ceiling and a menu of its own.',
+    longDescription:
+      'Stockholm is our most recent room, opened in 2024 on Hornsgatan. It is a low-lit salon of dark oak and mirrors, with a menu that leans further north: Baltic fish, preserved berries, long-aged beef and a cellar focused on Champagne and Swedish growers. The kitchen is open to the room. There are two private rooms behind the bar.',
+    image: 'dining-modern',
+    seats: 38,
+    opened: 'September 2024',
+    hours: [
+      { day: 'Tuesday – Thursday', time: '17:00 – 23:00' },
+      { day: 'Friday – Saturday', time: '12:00 – 14:30 · 17:00 – 23:30' },
+      { day: 'Sunday – Monday', time: 'Closed' },
+    ],
+    features: ['Michelin recommended', 'Chef’s table for six', 'Champagne cellar', 'Open kitchen', 'Private salon'],
+    transport: ['4 minutes from Mariatorget metro', 'Bus 55, stop Hornsgatan', 'No on-site parking'],
+    map: { x: 72, y: 44, lat: 59.3189, lng: 18.0628 },
+    imageLead: 'dining-mirror',
+  },
+]
+
+export const mapCities = [
+  { label: 'Stockholm', x: 72, y: 44, slug: 'stockholm', note: 'Södermalm' },
+  { label: 'Aarhus', x: 28, y: 56, slug: 'aarhus', note: 'The river' },
+  { label: 'Copenhagen', x: 34, y: 74, slug: 'copenhagen', note: 'Havnegade' },
+]

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+.asset-prep/
+*.local
+.env
+.env.*
+.DS_Store
+Thumbs.db
+coverage/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

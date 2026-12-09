@@ -1,0 +1,16 @@
+{
+  "name": "Vespera · An evening, considered",
+  "short_name": "Vespera",
+  "description": "Fire-led fine dining on Copenhagen's harbour. Seasonal tasting menus, private dining and a pantry of house provisions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F1E8",
+  "theme_color": "#171A19",
+  "lang": "en",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

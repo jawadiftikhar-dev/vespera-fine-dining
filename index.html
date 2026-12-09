@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171A19" />
+    <meta name="color-scheme" content="light" />
+
+    <title>Vespera · An evening, considered</title>
+    <meta
+      name="description"
+      content="Vespera is a fire-led fine dining restaurant on Copenhagen’s harbour. Two Michelin stars, seasonal tasting menus, private dining and a pantry of house provisions."
+    />
+    <meta name="author" content="Jawad Iftikhar" />
+    <meta name="creator" content="Jawad Iftikhar" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://jawadiftikhar-dev.github.io/vespera-fine-dining/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vespera" />
+    <meta property="og:locale" content="en_DK" />
+    <meta property="og:title" content="Vespera · An evening, considered" />
+    <meta
+      property="og:description"
+      content="Fire-led fine dining on Copenhagen’s harbour. Seasonal tasting menus, fourteen tables and a cellar worth lingering in."
+    />
+    <meta property="og:url" content="https://jawadiftikhar-dev.github.io/vespera-fine-dining/" />
+    <meta property="og:image" content="https://jawadiftikhar-dev.github.io/vespera-fine-dining/images/hero-fire-1100.webp" />
+    <meta property="og:image:alt" content="Smoke rising from a pan at Vespera" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vespera · An evening, considered" />
+    <meta
+      name="twitter:description"
+      content="Fire-led fine dining on Copenhagen’s harbour. Seasonal tasting menus, fourteen tables and a cellar worth lingering in."
+    />
+    <meta name="twitter:image" content="https://jawadiftikhar-dev.github.io/vespera-fine-dining/images/hero-fire-1100.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="%BASE_URL%sitemap.xml" />
+
+    <link rel="preload" href="%BASE_URL%fonts/cormorant-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/cormorant-italic-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      if (location.pathname === '%BASE_URL%' || location.pathname === '%BASE_URL%index.html') {
+        const preload = document.createElement('link')
+        const base = '%BASE_URL%'
+        preload.rel = 'preload'
+        preload.as = 'image'
+        preload.href = base + 'images/hero-fire-1100.webp'
+        preload.setAttribute('imagesrcset', base + 'images/hero-fire-700.webp 700w, ' + base + 'images/hero-fire-1100.webp 1100w')
+        preload.setAttribute('imagesizes', '100vw')
+        preload.fetchPriority = 'high'
+        document.head.appendChild(preload)
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "@id": "https://jawadiftikhar-dev.github.io/vespera-fine-dining/#restaurant",
+        "name": "Vespera",
+        "url": "https://jawadiftikhar-dev.github.io/vespera-fine-dining/",
+        "description": "A fire-led fine dining restaurant on Copenhagen’s harbour, serving seasonal tasting menus.",
+        "image": "https://jawadiftikhar-dev.github.io/vespera-fine-dining/images/dining-sunlit-1100.webp",
+        "servesCuisine": ["Nordic", "Scandinavian", "Contemporary"],
+        "priceRange": "$$$$",
+        "telephone": "+45 33 12 41 00",
+        "email": "hello@vespera.dk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Havnegade 41",
+          "postalCode": "1058",
+          "addressLocality": "København K",
+          "addressCountry": "DK"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 55.6777, "longitude": 12.5976 },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+            "opens": "17:30",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Friday", "Saturday"],
+            "opens": "12:00",
+            "closes": "23:30"
+          }
+        ],
+        "acceptsReservations": "https://jawadiftikhar-dev.github.io/vespera-fine-dining/reservations",
+        "menu": "https://jawadiftikhar-dev.github.io/vespera-fine-dining/menu",
+        "sameAs": ["https://instagram.com"],
+        "award": ["Two Michelin stars", "Michelin Green Star"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="font-family: Georgia, serif; background: #f5f1e8; color: #292b28; padding: 48px; max-width: 640px; margin: 0 auto">
+        <p style="letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px">Vespera · Copenhagen</p>
+        <h1 style="font-weight: 400; font-size: 42px; line-height: 1.05">An evening, considered.</h1>
+        <p style="line-height: 1.8">
+          This site needs JavaScript to show the menu, reservations and online pantry. You can reach us at
+          hello@vespera.dk or +45 33 12 41 00.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
