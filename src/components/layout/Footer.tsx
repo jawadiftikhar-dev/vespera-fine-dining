@@ -23,7 +23,7 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-ivory">
+    <footer className="cv-auto relative overflow-hidden bg-ink text-ivory">
       <div className="container-editorial pt-16 md:pt-24">
         <div className="grid gap-14 border-b border-ivory/12 pb-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">

@@ -145,14 +145,10 @@ export default function HomePage() {
             transition={{ duration: 1, delay: 1.2 }}
           >
             <span className="hidden sm:block">Scroll to enter</span>
-            <motion.span
-              className="flex items-center gap-2 text-ivory/60"
-              animate={reduce ? {} : { y: [0, 5, 0] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <span className="flex items-center gap-2 text-ivory/60">
               <ArrowDown size={12} strokeWidth={1.3} />
               <span className="sm:hidden">Scroll</span>
-            </motion.span>
+            </span>
             <span>An evening, considered</span>
           </motion.div>
         </div>
@@ -173,7 +169,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="bg-ivory py-20 md:py-32">
+      <section className="cv-auto bg-ivory py-20 md:py-32">
         <div className="container-editorial">
           <div className="grid gap-16 md:grid-cols-12 md:gap-8 lg:gap-10">
             <div className="md:col-span-7">
@@ -248,7 +244,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#DDE1D4] py-20 md:py-32">
+      <section className="cv-auto relative overflow-hidden bg-[#DDE1D4] py-20 md:py-32">
         <div className="container-editorial relative">
           <div className="flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 md:flex-row md:items-end">
             <div>
@@ -395,7 +391,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink py-20 text-ivory md:py-32">
+      <section className="cv-auto relative overflow-hidden bg-ink py-20 text-ivory md:py-32">
         <Watermark
           text="FIRE"
           fill="#F5F1E8"
@@ -477,7 +473,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ivory py-20 md:py-32">
+      <section className="cv-auto relative overflow-hidden bg-ivory py-20 md:py-32">
         <Watermark
           text="HIBERNAL"
           className="absolute inset-x-0 top-10 h-[17vw] max-h-[280px] min-h-[90px] opacity-[0.045]"
@@ -545,7 +541,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-cream py-20 md:py-28">
+      <section className="cv-auto bg-cream py-20 md:py-28">
         <div className="container-editorial">
           <div className="grid gap-12 md:grid-cols-12 md:items-center">
             <Reveal className="md:col-span-4">
@@ -584,7 +580,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#DDE1D4] py-20 md:py-28">
+      <section className="cv-auto bg-[#DDE1D4] py-20 md:py-28">
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-5 pb-10 sm:flex-row sm:items-end">
             <div>
@@ -644,7 +640,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-20 md:py-32">
+      <section className="cv-auto bg-ivory py-20 md:py-32">
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-5 border-b border-ink/15 pb-8 md:flex-row md:items-end">
             <div>
@@ -722,7 +718,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative bg-ink text-ivory">
+      <section className="cv-auto relative bg-ink text-ivory">
         <div className="grid lg:grid-cols-12">
           <div className="relative min-h-[360px] overflow-hidden lg:col-span-7 lg:min-h-[620px]">
             <Img name="dining-reflection" alt="Candlelight reflected in glassware at a set table" className="absolute inset-0 h-full w-full" sizes="(max-width: 1024px) 100vw, 58vw" />

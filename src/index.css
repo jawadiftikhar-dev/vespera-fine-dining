@@ -248,6 +248,11 @@
     animation: shimmer 1.6s ease-in-out infinite;
   }
 
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
   .cursor-orbit {
     animation: cursor-orbit 14s linear infinite;
     will-change: transform;
