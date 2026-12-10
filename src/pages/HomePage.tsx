@@ -10,7 +10,6 @@ import { team } from '../data/team'
 import { locations } from '../data/locations'
 import { Img } from '../components/ui/Img'
 import { Reveal, ImageReveal } from '../components/ui/Reveal'
-import { Deferred } from '../components/ui/Deferred'
 import { Parallax } from '../components/ui/Parallax'
 import { Watermark } from '../components/ui/Watermark'
 import { Button } from '../components/ui/Button'
@@ -139,7 +138,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Deferred>
       <section className="cv-auto relative overflow-hidden bg-[#DDE1D4] py-20 md:py-32">
         <div className="container-editorial relative">
           <div className="flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 md:flex-row md:items-end">
@@ -713,7 +711,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      </Deferred>
     </>
   )
 }

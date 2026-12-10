@@ -74,9 +74,7 @@ src/
 - Semantic landmarks, labelled form fields, linked error messages, visible focus states and accessible names.
 - Colour system adjusted so body/secondary/accent text meets WCAG AA on ivory, cream and sage.
 - Self-hosted variable fonts, local WebP imagery with responsive sizes, lazy loading below the fold, route-level code splitting and no blocking third-party assets.
-- The home hero is shipped as static HTML in `index.html` (`#hero-shell`) with its own critical CSS, so the first screen paints before the React bundle arrives. React takes over the header, navigation and the rest of the experience without re-rendering the hero.
 - No blocking intro overlay: the hero, headline and priority image paint immediately. The initial route transition is skipped by `AnimatePresence initial={false}`.
-- Off-screen home sections use `content-visibility: auto` so layout and paint work stays close to the viewport.
 
 ## Notes
 
