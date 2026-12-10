@@ -1,6 +1,5 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { usePageMeta } from '../lib/meta'
 import { addDays, dateKey, formatDate, formatPrice } from '../lib/format'
@@ -10,7 +9,7 @@ import { journalPreviews } from '../data/journalPreviews'
 import { team } from '../data/team'
 import { locations } from '../data/locations'
 import { Img } from '../components/ui/Img'
-import { Reveal, ImageReveal, FadeIn } from '../components/ui/Reveal'
+import { Reveal, ImageReveal } from '../components/ui/Reveal'
 import { Parallax } from '../components/ui/Parallax'
 import { Watermark } from '../components/ui/Watermark'
 import { Button } from '../components/ui/Button'
@@ -22,13 +21,6 @@ export default function HomePage() {
     'Vespera is a fire-led fine dining restaurant on Copenhagen’s harbour. Seasonal tasting menus, fourteen tables and a cellar worth lingering in.',
     { image: '/images/hero-fire-1100.webp' },
   )
-  const heroRef = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '14%'])
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08])
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.55])
-
   const navigate = useNavigate()
   const [quick, setQuick] = useState({ location: 'copenhagen', date: '', guests: '2' })
   const [quickError, setQuickError] = useState('')
@@ -55,105 +47,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section ref={heroRef} className="relative min-h-[720px] overflow-hidden bg-ink text-ivory" aria-label="Welcome to Vespera">
-        <motion.div className="absolute inset-0" style={{ y: imageY, scale: imageScale }}>
-          <Img
-            name="hero-fire"
-            priority
-            className="h-full w-full"
-            imgClassName="object-cover object-[60%_center]"
-            sizes="100vw"
-          />
-        </motion.div>
-        <motion.div className="absolute inset-0 bg-ink/30" style={{ opacity: overlayOpacity }} aria-hidden="true" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,26,25,0.77)_0%,rgba(23,26,25,0.25)_55%,rgba(23,26,25,0.25)_100%)]" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(to_top,rgba(17,20,19,0.8),rgba(17,20,19,0.1),transparent)]" aria-hidden="true" />
-
-        <div className="container-editorial relative flex min-h-[100svh] flex-col justify-between pb-10 pt-28 md:pb-14 md:pt-36">
-          <FadeIn className="flex items-start justify-between gap-6" delay={0.2}>
-            <div className="flex items-center gap-3">
-              <span className="h-1.5 w-1.5 bg-gold" aria-hidden="true" />
-              <span className="eyebrow text-ivory/60">{seasonal.season} · The winter table</span>
-            </div>
-            <p className="hidden text-right text-[9px] uppercase leading-loose tracking-[0.2em] text-ivory/60 sm:block">
-              Havnegade 41, Copenhagen
-              <br />
-              55°40′N · 12°34′E
-            </p>
-          </FadeIn>
-
-          <div className="mt-auto pt-24">
-            <div className="mb-6 flex items-center gap-4 md:mb-10">
-              <span className="h-px w-10 bg-gold" aria-hidden="true" />
-              <span className="eyebrow text-ivory/70">Two Michelin stars · A Green Star</span>
-            </div>
-
-            <h1 className="display text-[clamp(3.6rem,9.4vw,9.8rem)] leading-[0.8]">
-              <span className="block pb-2">An evening,</span>
-              <span className="block pb-3 pl-[6vw] md:pl-[12vw]">
-                <em className="font-light text-gold">considered.</em>
-              </span>
-            </h1>
-
-            <div className="mt-9 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
-              <div className="md:col-span-7 lg:col-span-5">
-                <p className="max-w-md border-l border-ivory/20 pl-5 text-[13px] leading-[1.9] text-ivory/70">
-                  A fire-led restaurant on the Copenhagen harbour. Fourteen tables, a cellar of small growers, and a
-                  menu written by the weather.
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <Button to="/reservations" variant="gold" size="lg">
-                    Reserve a table
-                  </Button>
-                  <Link
-                    to="/menu"
-                    className="group inline-flex items-center gap-3 border-b border-ivory/30 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory/80 transition-colors hover:border-gold hover:text-ivory"
-                  >
-                    Explore the menu
-                    <ArrowUpRight size={14} strokeWidth={1.3} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute bottom-28 right-0 hidden w-[215px] lg:block">
-              <Link to="/gallery" data-cursor-label="Enter" className="group block w-full">
-                <div className="relative overflow-hidden">
-                  <Img
-                    name="dining-sunlit"
-                    alt="The dining room at Vespera, lit for the evening"
-                    className="aspect-[4/5] w-full"
-                    sizes="215px"
-                    imgClassName="transition-transform duration-[1.4s] ease-silk group-hover:scale-105"
-                  />
-                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center bg-gold text-ink">
-                    <ArrowUpRight size={14} strokeWidth={1.2} />
-                  </span>
-                </div>
-                <div className="mt-3 flex items-center gap-4 text-[8px] uppercase tracking-[0.16em] text-ivory/65">
-                  <span>The dining room</span>
-                  <span className="text-gold">No. 01</span>
-                </div>
-              </Link>
-            </div>
-          </div>
-
-          <motion.div
-            className="mt-12 flex items-center justify-between border-t border-ivory/15 pt-5 text-[9px] uppercase tracking-[0.2em] text-ivory/60"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-          >
-            <span className="hidden sm:block">Scroll to enter</span>
-            <span className="flex items-center gap-2 text-ivory/60">
-              <ArrowDown size={12} strokeWidth={1.3} />
-              <span className="sm:hidden">Scroll</span>
-            </span>
-            <span>An evening, considered</span>
-          </motion.div>
-        </div>
-      </section>
-
+      {/* The home hero is static HTML in index.html (#hero-shell) so it paints before React loads. */}
       <div className="overflow-hidden border-b border-ink/10 bg-ivory py-4 text-olive">
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
           {[0, 1].map((copy) => (

@@ -56,7 +56,308 @@
         preload.fetchPriority = 'high'
         document.head.appendChild(preload)
       }
+      if (location.pathname !== '%BASE_URL%' && location.pathname !== '%BASE_URL%index.html') {
+        document.documentElement.classList.add('not-home')
+      }
     </script>
+
+    <style>
+      /* Static home hero — paints before React so the first screen is never blank. */
+      #hero-shell {
+        position: relative;
+        min-height: 720px;
+        min-height: max(720px, 100svh);
+        overflow: hidden;
+        background: #171a19;
+        color: #f5f1e8;
+      }
+      html.not-home #hero-shell {
+        display: none;
+      }
+      #hero-shell,
+      #hero-shell * {
+        box-sizing: border-box;
+      }
+      #hero-shell img {
+        display: block;
+      }
+      #hero-shell .hs-media,
+      #hero-shell .hs-tint,
+      #hero-shell .hs-shade,
+      #hero-shell .hs-fade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #hero-shell .hs-media {
+        object-fit: cover;
+        object-position: 60% center;
+      }
+      #hero-shell .hs-tint {
+        background: rgba(23, 26, 25, 0.3);
+      }
+      #hero-shell .hs-shade {
+        background: linear-gradient(90deg, rgba(23, 26, 25, 0.77) 0%, rgba(23, 26, 25, 0.25) 55%, rgba(23, 26, 25, 0.25) 100%);
+      }
+      #hero-shell .hs-fade {
+        top: auto;
+        height: 66.666%;
+        background: linear-gradient(to top, rgba(17, 20, 19, 0.8), rgba(17, 20, 19, 0.1), transparent);
+      }
+      #hero-shell .hs-inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 720px;
+        min-height: max(720px, 100svh);
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 112px 24px 40px;
+      }
+      #hero-shell .hs-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      #hero-shell .hs-season {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.6);
+      }
+      #hero-shell .hs-dot {
+        width: 6px;
+        height: 6px;
+        flex: none;
+        background: #b69a65;
+      }
+      #hero-shell .hs-address {
+        display: none;
+        margin: 0;
+        text-align: right;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 9px;
+        line-height: 2;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.6);
+      }
+      #hero-shell .hs-bottom {
+        margin-top: auto;
+        padding-top: 96px;
+      }
+      #hero-shell .hs-kicker {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 24px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.7);
+      }
+      #hero-shell .hs-kicker::before {
+        content: '';
+        width: 40px;
+        height: 1px;
+        background: #b69a65;
+      }
+      #hero-shell h1 {
+        margin: 0;
+        font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+        font-size: clamp(3.6rem, 9.4vw, 9.8rem);
+        font-weight: 400;
+        line-height: 0.8;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+      #hero-shell h1 span {
+        display: block;
+        padding-bottom: 0.08em;
+      }
+      #hero-shell h1 span + span {
+        padding-left: 6vw;
+        padding-bottom: 0.12em;
+      }
+      #hero-shell h1 em {
+        font-style: italic;
+        font-weight: 300;
+        color: #b69a65;
+      }
+      #hero-shell .hs-copy-row {
+        margin-top: 36px;
+        max-width: 520px;
+      }
+      #hero-shell .hs-copy {
+        margin: 0;
+        max-width: 28rem;
+        border-left: 1px solid rgba(245, 241, 232, 0.2);
+        padding-left: 20px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 13px;
+        line-height: 1.9;
+        color: rgba(245, 241, 232, 0.7);
+      }
+      #hero-shell .hs-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 28px;
+      }
+      #hero-shell .hs-btn,
+      #hero-shell .hs-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      #hero-shell .hs-btn {
+        padding: 17px 28px;
+        background: #b69a65;
+        color: #171a19;
+      }
+      #hero-shell .hs-link {
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(245, 241, 232, 0.3);
+        color: rgba(245, 241, 232, 0.8);
+      }
+      #hero-shell .hs-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 48px;
+        border-top: 1px solid rgba(245, 241, 232, 0.15);
+        padding-top: 20px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.6);
+      }
+      #hero-shell .hs-bar-desktop {
+        display: none;
+      }
+      #hero-shell .hs-bar-mobile {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #hero-shell .hs-bar-center {
+        display: none;
+        align-items: center;
+        gap: 8px;
+      }
+      #hero-shell .hs-card {
+        position: absolute;
+        right: 0;
+        bottom: 112px;
+        display: none;
+        width: 215px;
+        text-decoration: none;
+        color: inherit;
+      }
+      #hero-shell .hs-card-img {
+        position: relative;
+        overflow: hidden;
+      }
+      #hero-shell .hs-card-img img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+      #hero-shell .hs-card-arrow {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: #b69a65;
+        color: #171a19;
+        font-size: 15px;
+        line-height: 1;
+      }
+      #hero-shell .hs-card-label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 12px;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.65);
+      }
+      #hero-shell .hs-card-label b {
+        font-weight: 400;
+        color: #b69a65;
+      }
+      @media (min-width: 640px) {
+        #hero-shell .hs-address {
+          display: block;
+        }
+        #hero-shell .hs-bar-desktop {
+          display: block;
+        }
+        #hero-shell .hs-bar-center {
+          display: inline-flex;
+        }
+        #hero-shell .hs-bar-mobile {
+          display: none;
+        }
+      }
+      @media (min-width: 768px) {
+        #hero-shell .hs-inner {
+          padding: 144px 40px 56px;
+        }
+        #hero-shell .hs-kicker {
+          margin-bottom: 40px;
+        }
+        #hero-shell h1 span + span {
+          padding-left: 12vw;
+        }
+        #hero-shell .hs-copy-row {
+          margin-top: 48px;
+        }
+      }
+      @media (min-width: 1024px) {
+        #hero-shell .hs-inner {
+          padding-left: 56px;
+          padding-right: 56px;
+        }
+        #hero-shell .hs-card {
+          display: block;
+        }
+      }
+      @media (min-width: 1280px) {
+        #hero-shell .hs-inner {
+          padding-left: 80px;
+          padding-right: 80px;
+        }
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -101,6 +402,79 @@
     </script>
   </head>
   <body>
+    <section id="hero-shell" aria-label="Welcome to Vespera">
+      <img
+        class="hs-media"
+        src="%BASE_URL%images/hero-fire-1100.webp"
+        srcset="%BASE_URL%images/hero-fire-700.webp 700w, %BASE_URL%images/hero-fire-1100.webp 1100w"
+        sizes="100vw"
+        alt="This is Vespera — smoke, fire, and a quiet kitchen"
+        width="1400"
+        height="935"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hs-tint" aria-hidden="true"></div>
+      <div class="hs-shade" aria-hidden="true"></div>
+      <div class="hs-fade" aria-hidden="true"></div>
+
+      <div class="hs-inner">
+        <div class="hs-top">
+          <div class="hs-season">
+            <span class="hs-dot" aria-hidden="true"></span>
+            Winter 2026 / 27 · The winter table
+          </div>
+          <p class="hs-address">
+            Havnegade 41, Copenhagen
+            <br />
+            55°40′N · 12°34′E
+          </p>
+        </div>
+
+        <div class="hs-bottom">
+          <p class="hs-kicker">Two Michelin stars · A Green Star</p>
+          <h1>
+            <span>An evening,</span>
+            <span><em>considered.</em></span>
+          </h1>
+
+          <div class="hs-copy-row">
+            <p class="hs-copy">
+              A fire-led restaurant on the Copenhagen harbour. Fourteen tables, a cellar of small growers, and a menu
+              written by the weather.
+            </p>
+            <div class="hs-actions">
+              <a class="hs-btn" href="%BASE_URL%reservations">Reserve a table <span aria-hidden="true">↗</span></a>
+              <a class="hs-link" href="%BASE_URL%menu">Explore the menu <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="hs-bar">
+            <span class="hs-bar-desktop">Scroll to enter</span>
+            <span class="hs-bar-mobile"><span aria-hidden="true">↓</span> Scroll</span>
+            <span class="hs-bar-center" aria-hidden="true">↓</span>
+            <span>An evening, considered</span>
+          </div>
+        </div>
+
+        <a class="hs-card" href="%BASE_URL%gallery" data-cursor-label="Enter">
+          <span class="hs-card-img">
+            <img
+              src="%BASE_URL%images/dining-sunlit-700.webp"
+              srcset="%BASE_URL%images/dining-sunlit-400.webp 400w, %BASE_URL%images/dining-sunlit-700.webp 700w"
+              sizes="215px"
+              alt="The dining room at first light"
+              width="700"
+              height="875"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="hs-card-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="hs-card-label">The dining room <b>No. 01</b></span>
+        </a>
+      </div>
+    </section>
     <div id="root"></div>
     <noscript>
       <div style="font-family: Georgia, serif; background: #f5f1e8; color: #292b28; padding: 48px; max-width: 640px; margin: 0 auto">
@@ -113,5 +487,24 @@
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      ;(function () {
+        var shell = document.getElementById('hero-shell')
+        if (!shell) return
+        shell.addEventListener('click', function (event) {
+          var anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null
+          if (!anchor) return
+          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          if (anchor.target && anchor.target !== '_self') return
+          var url = new URL(anchor.href, location.href)
+          if (url.origin !== location.origin) return
+          var root = document.getElementById('root')
+          if (!root || !root.firstElementChild) return
+          event.preventDefault()
+          history.pushState(null, '', url.href)
+          window.dispatchEvent(new PopStateEvent('popstate'))
+        })
+      })()
+    </script>
   </body>
 </html>

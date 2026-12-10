@@ -5,6 +5,7 @@ import { CartDrawer } from './components/layout/CartDrawer'
 import { Cursor } from './components/layout/Cursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
+import { HeroShell } from './components/layout/HeroShell'
 import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ToastHost } from './components/layout/ToastHost'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
@@ -52,6 +53,7 @@ export default function App() {
         Skip to content
       </a>
       <ScrollToTop />
+      <HeroShell />
       <Cursor />
       <Header />
       <CartDrawer />
