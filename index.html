@@ -234,11 +234,20 @@
         padding: 17px 28px;
         background: #b69a65;
         color: #171a19;
+        transition: background-color 0.3s ease;
+      }
+      #hero-shell .hs-btn:hover {
+        background: #f5f1e8;
       }
       #hero-shell .hs-link {
         padding: 16px 0;
         border-bottom: 1px solid rgba(245, 241, 232, 0.3);
         color: rgba(245, 241, 232, 0.8);
+        transition: color 0.3s ease, border-color 0.3s ease;
+      }
+      #hero-shell .hs-link:hover {
+        color: #f5f1e8;
+        border-color: #b69a65;
       }
       #hero-shell .hs-bar {
         display: flex;
@@ -284,6 +293,10 @@
         width: 100%;
         aspect-ratio: 4 / 5;
         object-fit: cover;
+        transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #hero-shell .hs-card:hover .hs-card-img img {
+        transform: scale(1.05);
       }
       #hero-shell .hs-card-arrow {
         position: absolute;
