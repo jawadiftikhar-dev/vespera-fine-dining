@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { usePageMeta } from '../lib/meta'
 import { addDays, dateKey, formatDate, formatPrice } from '../lib/format'
 import { useStore } from '../context/StoreContext'
-import { dishes, seasonal, tastingMenus } from '../data/menu'
+import { dishes, menuCategories, seasonal, tastingMenus } from '../data/menu'
 import { journalPreviews } from '../data/journalPreviews'
 import { team } from '../data/team'
 import { locations } from '../data/locations'
@@ -83,46 +83,20 @@ export default function HomePage() {
           </FadeIn>
 
           <div className="mt-auto pt-24">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.35 }}
-              className="mb-6 flex items-center gap-4 md:mb-10"
-            >
+            <div className="mb-6 flex items-center gap-4 md:mb-10">
               <span className="h-px w-10 bg-gold" aria-hidden="true" />
               <span className="eyebrow text-ivory/70">Two Michelin stars · A Green Star</span>
-            </motion.div>
+            </div>
 
             <h1 className="display text-[clamp(3.6rem,9.4vw,9.8rem)] leading-[0.8]">
-              <span className="block overflow-hidden pb-2">
-                <motion.span
-                  className="block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 1.15, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  An evening,
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-3 pl-[6vw] md:pl-[12vw]">
-                <motion.span
-                  className="block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 1.15, delay: 0.32, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  <em className="font-light text-gold">considered.</em>
-                </motion.span>
+              <span className="block pb-2">An evening,</span>
+              <span className="block pb-3 pl-[6vw] md:pl-[12vw]">
+                <em className="font-light text-gold">considered.</em>
               </span>
             </h1>
 
             <div className="mt-9 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
-              <motion.div
-                className="md:col-span-7 lg:col-span-5"
-                initial={{ opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              >
+              <div className="md:col-span-7 lg:col-span-5">
                 <p className="max-w-md border-l border-ivory/20 pl-5 text-[13px] leading-[1.9] text-ivory/70">
                   A fire-led restaurant on the Copenhagen harbour. Fourteen tables, a cellar of small growers, and a
                   menu written by the weather.
@@ -139,16 +113,11 @@ export default function HomePage() {
                     <ArrowUpRight size={14} strokeWidth={1.3} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
-            <motion.div
-              className="absolute bottom-28 right-0 hidden w-[215px] lg:block"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Link to="/gallery" className="group block w-full">
+            <div className="absolute bottom-28 right-0 hidden w-[215px] lg:block">
+              <Link to="/gallery" data-cursor-label="Enter" className="group block w-full">
                 <div className="relative overflow-hidden">
                   <Img
                     name="dining-sunlit"
@@ -166,7 +135,7 @@ export default function HomePage() {
                   <span className="text-gold">No. 01</span>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
@@ -279,8 +248,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#DDE1D4] py-20 md:py-32">
-        <div className="container-editorial">
+      <section className="relative overflow-hidden bg-[#DDE1D4] py-20 md:py-32">
+        <div className="container-editorial relative">
           <div className="flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 md:flex-row md:items-end">
             <div>
               <Reveal>
@@ -299,94 +268,130 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-6 lg:gap-8">
-            <Reveal className="md:col-span-5">
-              <Link to={`/menu/${signatureDishes[0].slug}`} className="group block">
-                <div className="relative overflow-hidden">
-                  <Img
-                    name={signatureDishes[0].image}
-                    alt={signatureDishes[0].name}
-                    className="aspect-[4/5] w-full"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    imgClassName="transition-transform duration-[1.5s] ease-silk group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-2 text-[8px] uppercase tracking-[0.2em] text-ink">
-                    Signature · {signatureDishes[0].season}
-                  </span>
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-6">
-                  <p className="font-display text-2xl leading-tight">{signatureDishes[0].name}</p>
-                  <span className="shrink-0 text-[12px] font-medium">{formatPrice(signatureDishes[0].price)}</span>
-                </div>
-              </Link>
-            </Reveal>
-
-            <div className="relative flex flex-col justify-between md:col-span-7 md:pl-2 lg:pl-6">
-              <div className="grid gap-10 sm:grid-cols-2">
-                <Reveal delay={0.1} className="order-2 sm:order-1 sm:pt-14">
-                  <div className="border border-olive/25 p-6 md:p-8">
-                    <p className="eyebrow text-olive">The evening begins</p>
-                    <p className="mt-4 font-display text-[clamp(1.7rem,2.5vw,2.4rem)] leading-tight">
-                      Three plates from the winter table.
-                    </p>
-                    <div className="mt-6">
-                      {dishes.slice(0, 3).map((dish, index) => (
-                        <Link
-                          key={dish.slug}
-                          to={`/menu/${dish.slug}`}
-                          className="group flex items-center gap-4 border-t border-olive/15 py-4 last:border-b"
-                        >
-                          <span className="w-5 shrink-0 text-[9px] tracking-[0.14em] text-olive">0{index + 1}</span>
-                          <span className="flex-1 font-display text-[1.15rem] leading-snug transition-colors group-hover:text-olive">
-                            {dish.name}
-                          </span>
-                          <ArrowUpRight size={14} strokeWidth={1.2} className="text-olive/35 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-olive" />
-                        </Link>
-                      ))}
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-0">
+            <div className="relative lg:col-span-7">
+              <div className="relative pb-16 md:pb-24 lg:pb-20">
+                <Reveal className="w-[82%]">
+                  <Link to={`/menu/${signatureDishes[0].slug}`} data-cursor-label="Dish" className="group block">
+                    <div className="relative overflow-hidden">
+                      <Img
+                        name={signatureDishes[0].image}
+                        alt={signatureDishes[0].name}
+                        className="aspect-[4/5] w-full"
+                        sizes="(max-width: 1024px) 82vw, 45vw"
+                        imgClassName="transition-transform duration-[1.5s] ease-silk group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute left-4 top-4 z-10 bg-ivory/90 px-3 py-2 text-[8px] uppercase tracking-[0.2em] text-ink">
+                        Signature · {signatureDishes[0].season}
+                      </span>
                     </div>
-                    <p className="mt-5 text-[11px] italic leading-relaxed text-ink-muted">
-                      The winter menu is eleven courses. Menus change with the season, sometimes overnight.
-                    </p>
-                  </div>
+                  </Link>
                 </Reveal>
-                <Reveal delay={0.2} className="order-1 sm:order-2">
-                  <Link to={`/menu/${signatureDishes[2].slug}`} className="group block">
+
+                <Reveal delay={0.12} className="absolute bottom-0 right-0 z-10 w-[45%] border-[6px] border-[#DDE1D4] md:w-[43%]">
+                  <Link to={`/menu/${signatureDishes[2].slug}`} data-cursor-label="Dish" className="group block">
                     <div className="overflow-hidden">
                       <Img
                         name={signatureDishes[2].image}
                         alt={signatureDishes[2].name}
                         className="aspect-[3/4] w-full"
-                        sizes="(max-width: 1024px) 100vw, 30vw"
+                        sizes="(max-width: 1024px) 45vw, 24vw"
                         imgClassName="transition-transform duration-[1.5s] ease-silk group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className="text-[9px] uppercase tracking-[0.18em] text-ink-muted">{signatureDishes[2].name}</span>
-                      <span className="text-[11px]">{formatPrice(signatureDishes[2].price)}</span>
-                    </div>
+                    <p className="mt-2 bg-[#DDE1D4] text-[8px] uppercase tracking-[0.16em] text-ink-muted">
+                      {signatureDishes[2].name}
+                    </p>
                   </Link>
                 </Reveal>
-              </div>
 
-              <Reveal delay={0.25} className="mt-8">
-                <div className="flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
-                  <div className="flex items-center gap-3">
-                    <StarMark className="h-3 w-3 text-gold" />
-                    <p className="text-[11px] leading-relaxed text-ink-muted">
-                      Tasting menus from {formatPrice(tastingMenus[0].price)} · wine pairing available
+                <div className="absolute bottom-2 left-4 z-20 flex h-24 w-24 -rotate-6 flex-col items-center justify-center rounded-full border border-gold/60 bg-[#DDE1D4] text-center md:h-28 md:w-28">
+                  <StarMark className="h-3 w-3 text-gold" />
+                  <p className="mt-1 font-display text-2xl leading-none">03</p>
+                  <p className="mt-1 max-w-[72px] text-[7px] uppercase leading-relaxed tracking-[0.16em] text-ink-muted">
+                    Signature plates
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative lg:col-span-5 lg:-ml-5 lg:mt-16">
+              <Reveal delay={0.1}>
+                <div className="relative flex flex-col bg-olive p-7 text-ivory md:p-9 lg:min-h-[590px] lg:p-10">
+                  <div className="absolute inset-x-0 top-0 h-px bg-gold/60" aria-hidden="true" />
+                  <div className="flex items-start justify-between gap-5">
+                    <div>
+                      <Eyebrow dark>The signature plates</Eyebrow>
+                      <p className="mt-3 max-w-[13ch] font-display text-[clamp(1.7rem,2.6vw,2.35rem)] italic leading-[1.1]">
+                        Winter, on a plate.
+                      </p>
+                    </div>
+                    <span className="font-display text-3xl italic leading-none text-gold">II</span>
+                  </div>
+
+                  <div className="mt-8">
+                    {signatureDishes.map((dish, index) => (
+                      <Link
+                        key={dish.slug}
+                        to={`/menu/${dish.slug}`}
+                        data-cursor-label="Dish"
+                        className="group grid grid-cols-[1.8rem_1fr_auto] gap-3 border-t border-ivory/15 py-5 last:border-b"
+                      >
+                        <span className="pt-1 font-display text-sm italic text-gold">0{index + 1}</span>
+                        <div>
+                          <p className="font-display text-[1.2rem] leading-snug transition-colors group-hover:text-gold">
+                            {dish.name}
+                          </p>
+                          <p className="mt-1 text-[7px] uppercase tracking-[0.17em] text-ivory/60">
+                            {menuCategories.find((entry) => entry.id === dish.category)?.label} · {dish.season}
+                          </p>
+                        </div>
+                        <div className="flex flex-col items-end justify-between">
+                          <span className="text-[10px] tabular-nums text-ivory/60">{formatPrice(dish.price)}</span>
+                          <ArrowUpRight
+                            size={13}
+                            strokeWidth={1.2}
+                            className="text-ivory/35 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                          />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto pt-7">
+                    <div className="flex flex-wrap items-end justify-between gap-5 border-t border-ivory/15 pt-5">
+                      <div>
+                        <p className="text-[7px] uppercase tracking-[0.18em] text-ivory/60">Tasting menus from</p>
+                        <p className="mt-1 font-display text-2xl">{formatPrice(tastingMenus[0].price)}</p>
+                      </div>
+                      <Button to="/menu" variant="light" size="sm">
+                        Explore the menu
+                      </Button>
+                    </div>
+                    <p className="mt-4 max-w-[32ch] text-[10px] leading-relaxed text-ivory/60">
+                      Eleven courses, written after the deliveries arrive. Wine pairing chosen by Ingrid.
                     </p>
                   </div>
-                  <Link
-                    to="/reservations"
-                    className="group inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-olive"
-                  >
-                    Set the table
-                    <ArrowRight size={13} strokeWidth={1.3} className="transition-transform duration-500 group-hover:translate-x-1" />
-                  </Link>
                 </div>
               </Reveal>
             </div>
           </div>
+
+          <Reveal delay={0.15} className="mt-10 flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <StarMark className="h-3 w-3 text-gold" />
+              <p className="text-[10px] leading-relaxed text-ink-muted">
+                Seasonal plates, served at lunch and at the bar. The full evening is eleven courses.
+              </p>
+            </div>
+            <Link
+              to="/reservations"
+              className="group inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-olive"
+            >
+              Set the table
+              <ArrowRight size={13} strokeWidth={1.3} className="transition-transform duration-500 group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 

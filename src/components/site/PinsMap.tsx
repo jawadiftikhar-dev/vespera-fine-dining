@@ -71,6 +71,7 @@ export function PinsMap({ className }: { className?: string }) {
           onMouseLeave={() => setActive(null)}
           onFocus={() => setActive(location.slug)}
           onBlur={() => setActive(null)}
+          data-cursor-label="Visit"
           aria-label={`Visit Vespera ${location.city}`}
         >
           <span className="relative flex h-12 w-12 items-center justify-center">

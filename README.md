@@ -1,8 +1,13 @@
-# Vespera · An evening, considered
+# Vespera · Free Restaurant Website Template
+
+![Vespera — a free luxury restaurant website template](public/images/dining-sunlit-1100.webp)
 
 A complete luxury restaurant experience built with React, TypeScript, Vite, Tailwind CSS, React Router and Framer Motion. Vespera is a fictional two-Michelin-star restaurant on Copenhagen's harbour.
 
+**Free to download, MIT licensed and ready to make yours.**
+
 **Live site:** [jawadiftikhar-dev.github.io/vespera-fine-dining](https://jawadiftikhar-dev.github.io/vespera-fine-dining/)  
+**Download / template page:** [Free restaurant website template](https://jawadiftikhar-dev.github.io/vespera-fine-dining/free-restaurant-website-template)  
 **Source:** [github.com/jawadiftikhar-dev/vespera-fine-dining](https://github.com/jawadiftikhar-dev/vespera-fine-dining)  
 **Design & build:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 
@@ -36,6 +41,8 @@ Node 20+ is recommended.
 - **Commerce** — pantry/kitchen browsing, customisation (portions, sizes, add-ons, gift notes), wishlist, cart drawer, coupon engine, delivery/pickup, multi-step checkout, card validation (simulated), order tracking, receipts and order history.
 - **Account** — local demo authentication, dashboard, order history, reservation management and profile editing.
 - **Policies & FAQ** — searchable FAQ, delivery & returns, privacy and terms pages, and a designed 404.
+- **Free template page** — `/free-restaurant-website-template`, a download landing page with the full source, licence, stack, setup commands, FAQ and hire-the-developer contact details.
+- **Custom orbit cursor** — a two-arc gold orbit with a four-point star, contextual labels, a click ripple and native cursor restoration over text fields. Disabled for touch and reduced-motion users.
 
 All interactions are real. Data persists in `localStorage`; no backend or payment processor is connected. The checkout is explicitly a demonstration and never charges a card.
 
@@ -45,7 +52,7 @@ All interactions are real. Data persists in `localStorage`; no backend or paymen
 src/
   components/
     commerce/      product cards and shop UI
-    layout/        header, full-screen menu, cart drawer, footer, cursor, intro
+    layout/        header, full-screen menu, cart drawer, footer, orbit cursor
     site/          page hero, newsletter, maps, calendar, enquiry form
     ui/            buttons, fields, reveal/motion, image, accordion, stars, watermark
   context/         single persisted store (cart, user, orders, reviews, bookings)
@@ -67,6 +74,7 @@ src/
 - Semantic landmarks, labelled form fields, linked error messages, visible focus states and accessible names.
 - Colour system adjusted so body/secondary/accent text meets WCAG AA on ivory, cream and sage.
 - Self-hosted variable fonts, local WebP imagery with responsive sizes, lazy loading below the fold, route-level code splitting and no blocking third-party assets.
+- No blocking intro overlay: the hero, headline and priority image paint immediately. The initial route transition is skipped by `AnimatePresence initial={false}`.
 
 ## Notes
 
@@ -92,8 +100,23 @@ Typography: Cormorant Garamond and Manrope, both under the SIL Open Font License
 
 `public/sitemap.xml` and `public/robots.txt` use the live GitHub Pages URL.
 
-## Credits
+## Hire the developer
 
-Designed and built by **[Jawad Iftikhar](https://www.jawadiftikhar.com)**. The repo is public for reference and download.
+This is a free template, but it can become a fully bespoke restaurant website: your photography, brand, CMS, reservations, payments, delivery integrations, multilingual content and whatever else the project needs.
+
+**Jawad Iftikhar — freelance frontend developer & UI/UX designer**
+
+- Website / contact: [jawadiftikhar.com#contact](https://www.jawadiftikhar.com#contact)
+- Email: [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com)
+- WhatsApp: [+92 307 698 7496](https://wa.me/923076987496)
+- All projects: [jawadiftikhar.com/projects](https://www.jawadiftikhar.com/projects)
+
+## Keywords
+
+Free restaurant website template, open-source restaurant website, React restaurant website, TypeScript restaurant template, Tailwind CSS restaurant website, luxury restaurant website design, restaurant website with reservations, restaurant online ordering template, GitHub Pages restaurant website, Jawad Iftikhar.
+
+## Licence & credits
+
+The **source code is MIT licensed** — see [LICENSE](LICENSE). Use it for personal or client projects, modify it, and make it yours.
 
 Vespera, its people, menus and policies are fictional. Photography is sourced from Unsplash/Pexels under their licences. Typography is Cormorant Garamond and Manrope, both under the SIL Open Font License.

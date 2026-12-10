@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download, Heart, ShoppingBag } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { primaryNav, repository } from '../../data/site'
+import { primaryNav } from '../../data/site'
 import { cn } from '../../lib/format'
 import { useStore } from '../../context/StoreContext'
 import { Brand } from './Brand'
@@ -57,19 +57,17 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2 md:gap-4">
-            <a
-              href={repository.download}
-              target="_blank"
-              rel="noreferrer noopener"
-              title="Download the Vespera source code"
-              aria-label="Download the Vespera source code from GitHub"
+            <Link
+              to="/free-restaurant-website-template"
+              title="Free restaurant website template — download the source"
+              aria-label="Free restaurant website template and source download"
               className={cn(
                 'hidden h-9 w-9 items-center justify-center transition-colors sm:flex',
                 overlay ? 'text-ivory/70 hover:text-gold' : 'text-ink-muted hover:text-ink',
               )}
             >
               <Download size={16} strokeWidth={1.4} />
-            </a>
+            </Link>
             <Link
               to="/wishlist"
               aria-label={`Your saved dishes (${wishlist.length})`}

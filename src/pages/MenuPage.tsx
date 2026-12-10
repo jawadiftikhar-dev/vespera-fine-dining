@@ -297,6 +297,7 @@ export default function MenuPage() {
                       to={`/menu/${dish.slug}`}
                       onMouseEnter={() => setHovered(dish)}
                       onFocus={() => setHovered(dish)}
+                      data-cursor-label="Dish"
                       className="group grid grid-cols-[2.4rem_1fr_auto] items-center gap-4 border-b border-ink/10 py-5 transition-colors hover:bg-cream/60 md:grid-cols-[3rem_1fr_110px_auto] md:gap-6 md:py-6"
                     >
                       <span className="self-start pt-1 font-display text-sm italic text-gold md:self-center md:pt-0">

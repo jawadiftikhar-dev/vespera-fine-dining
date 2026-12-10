@@ -148,6 +148,9 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
                 <Link to="/account" className="transition-colors hover:text-ivory">
                   Account
                 </Link>
+                <Link to="/free-restaurant-website-template" onClick={onClose} className="transition-colors hover:text-ivory">
+                  Free template
+                </Link>
                 <a href="https://instagram.com" target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-ivory">
                   Instagram
                 </a>

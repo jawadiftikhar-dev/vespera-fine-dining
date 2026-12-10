@@ -46,8 +46,9 @@ export function Img({ name, alt, className, imgClassName, sizes = '(max-width: 7
           onLoad?.()
         }}
         className={cn(
-          'h-full w-full object-cover transition-[opacity,transform] duration-700 ease-silk',
-          loaded ? 'opacity-100' : 'opacity-0',
+          'h-full w-full object-cover',
+          priority ? 'opacity-100' : 'transition-[opacity,transform] duration-700 ease-silk',
+          loaded || priority ? 'opacity-100' : 'opacity-0',
           imgClassName,
         )}
       />

@@ -247,6 +247,20 @@
     background-size: 400% 100%;
     animation: shimmer 1.6s ease-in-out infinite;
   }
+
+  .cursor-orbit {
+    animation: cursor-orbit 14s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes cursor-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @layer utilities {

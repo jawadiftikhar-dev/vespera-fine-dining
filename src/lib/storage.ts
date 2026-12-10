@@ -27,5 +27,4 @@ export const STORAGE_KEYS = {
   newsletter: 'vespera.newsletter.v1',
   enquiries: 'vespera.enquiries.v1',
   coupon: 'vespera.coupon.v1',
-  intro: 'vespera.intro.v1',
 } as const

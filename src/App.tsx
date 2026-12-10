@@ -5,7 +5,6 @@ import { CartDrawer } from './components/layout/CartDrawer'
 import { Cursor } from './components/layout/Cursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { Intro } from './components/layout/Intro'
 import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ToastHost } from './components/layout/ToastHost'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
@@ -37,6 +36,7 @@ const FaqPage = lazy(() => import('./pages/FaqPage'))
 const PolicyPage = lazy(() => import('./pages/PolicyPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const WishlistPage = lazy(() => import('./pages/WishlistPage'))
+const TemplatePage = lazy(() => import('./pages/TemplatePage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -52,7 +52,6 @@ export default function App() {
         Skip to content
       </a>
       <ScrollToTop />
-      <Intro />
       <Cursor />
       <Header />
       <CartDrawer />
@@ -99,6 +98,7 @@ export default function App() {
                   <Route path="/terms" element={<PolicyPage slug="terms" />} />
                   <Route path="/account" element={<AccountPage />} />
                   <Route path="/wishlist" element={<WishlistPage />} />
+                  <Route path="/free-restaurant-website-template" element={<TemplatePage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>

@@ -19,7 +19,7 @@ export function ProductCard({ item, index = 0 }: { item: ShopItem; index?: numbe
 
   return (
     <article className="group relative">
-      <Link to={`/order/${item.slug}`} className="block">
+      <Link to={`/order/${item.slug}`} data-cursor-label="View" className="block">
         <div className={cn('relative overflow-hidden bg-stone', aspects[index % aspects.length])}>
           <Img
             name={item.image}

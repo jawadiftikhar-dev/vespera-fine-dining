@@ -10,6 +10,7 @@ const shopLinks = [
   { label: 'Saved dishes', to: '/wishlist' },
   { label: 'Your account', to: '/account' },
   { label: 'Track an order', to: '/order-tracking' },
+  { label: 'Free website template', to: '/free-restaurant-website-template' },
 ]
 
 const legalLinks = [
@@ -72,15 +73,13 @@ export function Footer() {
               Two Michelin stars and a Green Star. Cooking over fire on the Copenhagen harbour since 2016.
             </p>
             <div className="mt-6 flex flex-col items-start gap-2">
-              <a
-                href={repository.download}
-                target="_blank"
-                rel="noreferrer noopener"
+              <Link
+                to="/free-restaurant-website-template"
                 className="group inline-flex items-center gap-2 border-b border-ivory/25 pb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-ivory/70 transition-colors hover:border-gold hover:text-gold"
               >
                 <Download size={12} strokeWidth={1.4} />
                 Download this site
-              </a>
+              </Link>
               <a
                 href={repository.url}
                 target="_blank"
@@ -135,7 +134,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="select-none border-t border-ivory/12 pt-10">
+        <div className="select-none border-t border-ivory/12 py-10">
           <div className="flex items-end justify-between gap-6">
             <p className="hidden pb-4 text-[9px] uppercase tracking-[0.22em] text-ivory/60 md:block">
               Est. 2016
