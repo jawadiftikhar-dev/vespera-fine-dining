@@ -6,6 +6,7 @@ import { Cursor } from './components/layout/Cursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { HeroShell } from './components/layout/HeroShell'
+import { Deferred } from './components/ui/Deferred'
 import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ToastHost } from './components/layout/ToastHost'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
@@ -108,7 +109,9 @@ export default function App() {
           </main>
         </motion.div>
       </AnimatePresence>
-      <Footer />
+      <Deferred>
+        <Footer />
+      </Deferred>
     </div>
     </MotionConfig>
   )
