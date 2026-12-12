@@ -4,7 +4,8 @@
 
 A complete luxury restaurant experience built with React, TypeScript, Vite, Tailwind CSS, React Router and Framer Motion. Vespera is a fictional two-Michelin-star restaurant on Copenhagen's harbour.
 
-**Free to download, MIT licensed and ready to make yours.**
+**Free to download, MIT licensed and ready to make yours.**  
+**Assets:** photography, fonts and icons are documented in [`ASSET-LICENSES.md`](ASSET-LICENSES.md).
 
 **Live site:** [jawadiftikhar-dev.github.io/vespera-fine-dining](https://jawadiftikhar-dev.github.io/vespera-fine-dining/)  
 **Download / template page:** [Free restaurant website template](https://jawadiftikhar-dev.github.io/vespera-fine-dining/free-restaurant-website-template)  
@@ -87,7 +88,7 @@ password: vespera
 
 Account data, orders, saved dishes and reservations live only in the browser. Use fictional details only.
 
-Photography is sourced from Unsplash/Pexels under their respective licences and art-directed for this project. All restaurant names, people, menus and policies are fictional.
+All photography was created by **Jawad Iftikhar** for this project and is not covered by the MIT licence — see [`ASSET-LICENSES.md`](ASSET-LICENSES.md). All restaurant names, people, menus and policies are fictional.
 
 Typography: Cormorant Garamond and Manrope, both under the SIL Open Font License, self-hosted and subset to Latin and Latin Extended.
 
@@ -119,4 +120,4 @@ Free restaurant website template, open-source restaurant website, React restaura
 
 The **source code is MIT licensed** — see [LICENSE](LICENSE). Use it for personal or client projects, modify it, and make it yours.
 
-Vespera, its people, menus and policies are fictional. Photography is sourced from Unsplash/Pexels under their licences. Typography is Cormorant Garamond and Manrope, both under the SIL Open Font License.
+Vespera, its people, menus and policies are fictional. Photography © 2026 Jawad Iftikhar, all rights reserved. Typography is Cormorant Garamond and Manrope under the SIL Open Font License; icons are Lucide under the ISC License. Full details: [`ASSET-LICENSES.md`](ASSET-LICENSES.md).

@@ -61,7 +61,7 @@ const templateFaqs = [
   },
   {
     q: 'Can I use it for a client restaurant?',
-    a: 'Yes. The code is MIT licensed. The photographs are sourced from Unsplash and Pexels and remain subject to their respective licences; replace them with your own restaurant photography for a commercial launch.',
+    a: 'Yes. The code is MIT licensed. The photographs are original works created by Jawad Iftikhar for this project and are not included in the MIT licence; replace them with your own restaurant photography for a commercial launch. Full asset terms are in ASSET-LICENSES.md.',
   },
   {
     q: 'Does it need a backend?',
@@ -331,7 +331,7 @@ npm run dev`
               </Button>
             </div>
             <p className="mt-5 text-[9px] leading-relaxed text-ink-muted">
-              Code: MIT · Photography: Unsplash/Pexels licences · Vespera brand and copy: fictional.
+              Code: MIT · Photography: © Jawad Iftikhar · Vespera brand and copy: fictional.
             </p>
           </div>
           <div className="min-w-0 lg:col-span-6 lg:col-start-7">
